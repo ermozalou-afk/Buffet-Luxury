@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURUM &amp; EMBER — Unlimited Tasting Burger House</title>
+  <meta name="description" content="AURUM & EMBER is a luxury all-you-can-eat burger tasting house featuring A5 Wagyu, butter-poached Maine lobster, table-side rounds, AI Plating Studio, and private vault reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Architectural Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="AURUM & EMBER Home">
+        <span class="brand-title">AURUM <span class="brand-amp">&amp;</span> EMBER</span>
+        <span class="brand-sub">Tasting Burger House</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#menu-section" class="nav-link">Tasting Menu</a>
+        <a href="#rounds-section" class="nav-link">Table Rounds</a>
+        <a href="#plating-section" class="nav-link">Plating Studio</a>
+        <a href="#reservations-section" class="nav-link">Reservations</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="table-selector" for="active-table-select">
+          <span class="table-selector-label">Table</span>
+          <select id="active-table-select" aria-label="Active dining table">
+            <option value="Table 01">01</option>
+            <option value="Table 02">02</option>
+            <option value="Table 03">03</option>
+            <option value="Table 04" selected>04</option>
+            <option value="Table 05">05</option>
+            <option value="Table 06">06</option>
+            <option value="Table 07">07</option>
+            <option value="Table 08">08</option>
+            <option value="Table 09">09</option>
+            <option value="Table 10">10</option>
+            <option value="Table 11">11</option>
+            <option value="Table 12">12</option>
+          </select>
+        </label>
+
+        <button type="button" id="toggle-kitchen-pass" class="btn-outline kitchen-trigger" aria-controls="kitchen-drawer" aria-expanded="false">
+          <span>Kitchen Pass</span>
+          <span class="count-badge" id="kitchen-active-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Unlimited Seated Tasting &middot; Fired to Order</p>
+          <h1 class="hero-headline">Unlimited Courses.<br />Forged Over Live Ember.</h1>
+          <p class="hero-lead">
+            An intimate burger tasting salon built around Japanese binchotan fire. Order round after round of A5 Wagyu, butter-poached Maine lobster, crispy buttermilk chicken, and house vault sauces—delivered directly to your table as soon as they leave the hearth.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#menu-section" class="btn-primary" id="hero-start-order">Begin Table Round</a>
+            <a href="#reservations-section" class="btn-secondary" id="hero-book-table">Reserve a Seating</a>
+          </div>
+          <dl class="hero-facts">
+            <div>
+              <dt>Seating Format</dt>
+              <dd>Unlimited Rounds &middot; 120 Min</dd>
+            </div>
+            <div>
+              <dt>Private Tiers</dt>
+              <dd>Obsidian &middot; Counter &middot; Gold Vault</dd>
+            </div>
+            <div>
+              <dt>Kitchen Rhythm</dt>
+              <dd>Fired Fresh Per Table Round</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="/assets/hero-wagyu.jpg"
+            alt="Truffle Wagyu Sovereign burger with seared A5 Wagyu patty, aged Comté, and shaved black truffle on matte black obsidian slate"
+            class="hero-img"
+            width="1280"
+            height="720"
+          />
+          <figcaption class="hero-caption">
+            <span class="caption-name">Truffle Wagyu Sovereign</span>
+            <span class="caption-meta">A5 Wagyu &middot; Aged Comté &middot; Périgord Truffle</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Tasting Menu -->
+    <section class="section" id="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">The Tasting Ledger</p>
+            <h2 class="section-title">Select Courses for Your Round</h2>
+          </div>
+          <p class="section-note">
+            Every course is included in your seated tasting. Pair burgers and sides with unlimited ramekins from our Sauce Vault.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Menu categories" id="menu-filter-bar">
+          <button type="button" class="filter-tab is-active" data-category="all" id="filter-all" role="tab" aria-selected="true">All Courses</button>
+          <button type="button" class="filter-tab" data-category="beef" id="filter-beef" role="tab" aria-selected="false">Beef</button>
+          <button type="button" class="filter-tab" data-category="lobster" id="filter-lobster" role="tab" aria-selected="false">Lobster</button>
+          <button type="button" class="filter-tab" data-category="chicken" id="filter-chicken" role="tab" aria-selected="false">Chicken</button>
+          <button type="button" class="filter-tab" data-category="sides" id="filter-sides" role="tab" aria-selected="false">Sides</button>
+          <button type="button" class="filter-tab" data-category="sauces" id="filter-sauces" role="tab" aria-selected="false">Sauce Vault</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" aria-live="polite">
+          <p class="empty-state">Loading the tasting ledger…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unlimited Table Rounds -->
+    <section class="section section-surface" id="rounds-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Live Hearth Service</p>
+            <h2 class="section-title">Table Rounds &amp; Kitchen Timeline</h2>
+          </div>
+          <div class="active-table-banner">
+            <span class="mono-label">Active Table</span>
+            <strong class="mono-value" id="rounds-table-display">Table 04</strong>
+          </div>
+        </div>
+
+        <div class="rounds-layout">
+          <!-- Current Round Tray -->
+          <div class="panel" id="round-tray-panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Current Round Tray</h3>
+                <p class="panel-sub">Queue courses from the menu, customize sauces, and fire to the pass.</p>
+              </div>
+              <span class="mono-pill" id="tray-item-count">0 items</span>
+            </div>
+
+            <div class="tray-list" id="round-tray-list">
+              <div class="empty-state">
+                <p>Your round tray is empty.</p>
+                <a href="#menu-section" class="text-link">Choose a course from the Tasting Menu &uarr;</a>
+              </div>
+            </div>
+
+            <div class="panel-footer">
+              <button type="button" class="btn-ghost" id="clear-tray-btn" disabled>Clear Tray</button>
+              <button type="button" class="btn-primary" id="fire-round-btn" disabled>Fire Round to Kitchen</button>
+            </div>
+          </div>
+
+          <!-- Table Round History -->
+          <div class="panel" id="table-timeline-panel">
+            <div class="panel-head">
+              <div>
+                <h3 class="panel-title">Table Course Timeline</h3>
+                <p class="panel-sub">Live status of every round fired for <span id="timeline-table-label">Table 04</span>.</p>
+              </div>
+              <button type="button" class="btn-ghost btn-sm" id="refresh-timeline-btn">Refresh</button>
+            </div>
+
+            <div class="timeline-list" id="table-timeline-list" aria-live="polite">
+              <div class="empty-state">
+                <p>No rounds fired yet for this table.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Plating Studio -->
+    <section class="section" id="plating-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Bespoke Culinary Atelier</p>
+            <h2 class="section-title">AI Plating Studio</h2>
+          </div>
+          <p class="section-note">
+            Compose your ideal build and preview its obsidian-slate plating before firing it to the kitchen.
+          </p>
+        </div>
+
+        <div class="plating-layout">
+          <form class="panel plating-form" id="plating-form">
+            <div class="form-field">
+              <label for="plating-protein">Signature Protein</label>
+              <select id="plating-protein" name="protein">
+                <option value="A5 Wagyu Beef with aged Comté">A5 Wagyu Beef &amp; Aged Comté</option>
+                <option value="Butter-Poached Maine Lobster">Butter-Poached Maine Lobster</option>
+                <option value="Crispy Buttermilk Chicken">Crispy Buttermilk Chicken</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="plating-bun">Artisanal Bun</label>
+              <select id="plating-bun" name="bun">
+                <option value="Toasted Golden Brioche">Toasted Golden Brioche</option>
+                <option value="Charcoal Sesame Brioche">Charcoal Sesame Brioche</option>
+                <option value="Clarified Butter Milk Bun">Clarified Butter Milk Bun</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="plating-side">Accompaniment</label>
+              <select id="plating-side" name="side">
+                <option value="Triple-Cooked Potato Fries">Triple-Cooked Potato Fries</option>
+                <option value="Caramelized Sweet Potato Fries">Caramelized Sweet Potato Fries</option>
+                <option value="Golden Crispy Chicken Tenders">Golden Crispy Chicken Tenders</option>
+              </select>
+            </div>
+
+            <fieldset class="form-fieldset">
+              <legend>Vault Sauce Ramekins</legend>
+              <div class="checkbox-grid" id="plating-sauces-group">
+                <label class="check-chip">
+                  <input type="checkbox" name="sauces" value="Black Truffle Sauce" checked />
+                  <span>Black Truffle Sauce</span>
+                </label>
+                <label class="check-chip">
+                  <input type="checkbox" name="sauces" value="Roasted Garlic Aioli" />
+                  <span>Roasted Garlic Aioli</span>
+                </label>
+                <label class="check-chip">
+                  <input type="checkbox" name="sauces" value="Spicy Chili Mayo" />
+                  <span>Spicy Chili Mayo</span>
+                </label>
+                <label class="check-chip">
+                  <input type="checkbox" name="sauces" value="Smoky Honey BBQ" />
+                  <span>Smoky Honey BBQ</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="generate-plating-btn">Render Plated Preview</button>
+            </div>
+          </form>
+
+          <div class="panel plating-stage" id="plating-stage">
+            <div class="plating-frame">
+              <img
+                id="plating-preview-img"
+                src="/assets/hero-wagyu.jpg"
+                alt="Composed luxury burger plating preview"
+                class="plating-img"
+              />
+              <span class="plating-mode-tag" id="plating-mode-tag">Atelier Ready</span>
+            </div>
+
+            <div class="plating-details">
+              <p class="plating-chef-note" id="plating-chef-note">
+                Select your protein, bun, side, and vault sauces to visualize your custom course on obsidian slate.
+              </p>
+              <p class="plating-prompt-text" id="plating-prompt-text"></p>
+              <div class="plating-stage-actions">
+                <button type="button" class="btn-secondary" id="queue-plating-btn">Add Composition to Current Round</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Private Reservations & Lookup -->
+    <section class="section section-surface" id="reservations-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Concierge Desk</p>
+            <h2 class="section-title">Private Reservations</h2>
+          </div>
+          <p class="section-note">
+            Reserve an Obsidian Booth, seats at the Chef&rsquo;s Counter, or our secluded Gold Vault Private dining room.
+          </p>
+        </div>
+
+        <div class="reservations-layout">
+          <!-- Booking Form -->
+          <form class="panel reservation-form" id="reservation-form">
+            <h3 class="panel-title">Request a Table</h3>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="res-name">Guest Name</label>
+                <input type="text" id="res-name" name="guestName" required placeholder="Camille Laurent" autocomplete="name" />
+              </div>
+              <div class="form-field">
+                <label for="res-email">Email</label>
+                <input type="email" id="res-email" name="email" required placeholder="camille@example.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="res-phone">Telephone</label>
+                <input type="tel" id="res-phone" name="phone" required placeholder="+1 (212) 555-0194" autocomplete="tel" />
+              </div>
+              <div class="form-field">
+                <label for="res-party">Party Size (1–12)</label>
+                <input type="number" id="res-party" name="partySize" min="1" max="12" value="2" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="res-tier">Seating Tier</label>
+                <select id="res-tier" name="seatingTier" required>
+                  <option value="Obsidian Booth">Obsidian Booth</option>
+                  <option value="Chef's Counter">Chef&rsquo;s Counter</option>
+                  <option value="Gold Vault Private">Gold Vault Private</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="res-time">Preferred Seating Time</label>
+                <input type="datetime-local" id="res-time" name="reservationTime" required />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary" id="submit-reservation-btn">Confirm Reservation</button>
+            </div>
+
+            <div class="confirmation-card" id="reservation-confirmation" hidden>
+              <div class="confirmation-head">
+                <span class="eyebrow">Confirmed Seating Pass</span>
+                <button type="button" class="btn-ghost btn-sm" id="copy-booking-code-btn">Copy Code</button>
+              </div>
+              <div class="booking-code-display" id="confirmed-booking-code">AE-000000</div>
+              <p class="confirmation-meta" id="confirmed-booking-meta"></p>
+            </div>
+          </form>
+
+          <!-- Booking Lookup -->
+          <div class="panel lookup-panel">
+            <h3 class="panel-title">Retrieve Existing Reservation</h3>
+            <p class="panel-sub">Enter your <span class="mono-inline">AE-XXXXXX</span> concierge code to inspect seating details.</p>
+
+            <form class="lookup-form" id="lookup-form">
+              <div class="form-field">
+                <label for="lookup-code-input">Booking Code</label>
+                <div class="lookup-input-row">
+                  <input type="text" id="lookup-code-input" placeholder="AE-7F2A91" required />
+                  <button type="submit" class="btn-secondary" id="lookup-submit-btn">Lookup</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="lookup-result" id="lookup-result" aria-live="polite">
+              <div class="empty-state">
+                <p>Reservation details will appear here once retrieved.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-title">AURUM <span class="brand-amp">&amp;</span> EMBER</span>
+        <p class="footer-note">Open Nightly 17:30 – 23:30 &middot; Unlimited Seated Burger Tasting</p>
+      </div>
+      <div class="footer-status">
+        <span class="status-dot" id="api-status-dot" aria-hidden="true"></span>
+        <span id="api-status-text">Connecting to kitchen service…</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Course Configuration Modal -->
+  <div class="modal-backdrop" id="course-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-dish-name">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow" id="modal-dish-category">Course</span>
+          <h3 class="panel-title" id="modal-dish-name">Configure Course</h3>
+        </div>
+        <button type="button" class="icon-close" id="close-course-modal" aria-label="Close course configuration">&times;</button>
+      </div>
+
+      <p class="modal-desc" id="modal-dish-desc"></p>
+
+      <form id="course-config-form">
+        <div class="form-field">
+          <label for="modal-quantity">Quantity</label>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" id="modal-qty-dec" aria-label="Decrease quantity">&minus;</button>
+            <input type="number" id="modal-quantity" min="1" max="12" value="1" required />
+            <button type="button" class="qty-btn" id="modal-qty-inc" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <fieldset class="form-fieldset" id="modal-sauces-fieldset">
+          <legend>Pair with Vault Sauces</legend>
+          <div class="checkbox-grid" id="modal-sauces-list"></div>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="modal-notes">Chef Notes (Optional)</label>
+          <input type="text" id="modal-notes" maxlength="160" placeholder="e.g. Medium-rare, extra truffle emulsion, no pickles" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancel-course-modal">Cancel</button>
+          <button type="submit" class="btn-primary" id="confirm-add-course-btn">Add to Current Round</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Kitchen Pass Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="kitchen-drawer-backdrop" hidden></div>
+  <aside class="kitchen-drawer" id="kitchen-drawer" aria-label="Kitchen Pass Staff Queue" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Back of House</p>
+        <h2 class="drawer-title">Kitchen Pass</h2>
+      </div>
+      <button type="button" class="icon-close" id="close-kitchen-drawer" aria-label="Close Kitchen Pass">&times;</button>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="drawer-tabs" role="tablist" aria-label="Kitchen queue filter">
+        <button type="button" class="drawer-tab is-active" data-filter="active" id="kitchen-filter-active">Active</button>
+        <button type="button" class="drawer-tab" data-filter="served" id="kitchen-filter-served">Served</button>
+        <button type="button" class="drawer-tab" data-filter="all" id="kitchen-filter-all">All</button>
+      </div>
+      <button type="button" class="btn-ghost btn-sm" id="kitchen-refresh-btn">Sync</button>
+    </div>
+
+    <div class="drawer-body" id="kitchen-queue-list" aria-live="polite">
+      <div class="empty-state">
+        <p>No active rounds on the pass.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
